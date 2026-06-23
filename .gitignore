@@ -1,0 +1,18 @@
+# Python environments & caching
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+
+# Local databases and runtime data
+data/
+
+# Local environment keys
+.env
+
+# OS-specific files
+.DS_Store
+Thumbs.db

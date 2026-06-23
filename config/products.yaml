@@ -1,0 +1,126 @@
+# ──────────────────────────────────────────────
+# Product Definitions
+# ──────────────────────────────────────────────
+# Each product defines its corpus path, available tools,
+# tool policy graph (ordering constraints), and routing hints.
+
+products:
+
+  # ─── Product A: SaaS Cloud Storage ───
+  cloudsync_pro:
+    name: "CloudSync Pro"
+    description: "Cloud storage and file synchronization platform for individuals and teams."
+    corpus_path: "corpus/product_a"
+
+    # Keywords/phrases for fast-path routing (checked before LLM classification)
+    routing_keywords:
+      - "cloudsync"
+      - "cloud sync"
+      - "file sync"
+      - "storage space"
+      - "sync error"
+      - "upload"
+      - "shared folder"
+
+    # Tools available for this product
+    available_tools:
+      - verify_identity
+      - check_subscription
+      - issue_refund
+      - apply_credit
+      - reset_password
+      - escalate_to_human
+
+    # Tool ordering constraints (DAG): tool -> list of prerequisites
+    # A tool can only run if ALL its prerequisites have succeeded in this session
+    tool_policies:
+      verify_identity: []                                    # No prerequisites
+      check_subscription: ["verify_identity"]                # Must verify first
+      issue_refund: ["verify_identity", "check_subscription"] # Must verify + check sub
+      apply_credit: ["verify_identity"]                       # Must verify first
+      reset_password: ["verify_identity"]                     # Must verify first
+      escalate_to_human: []                                   # Always allowed
+
+    # Thresholds for human approval
+    approval_rules:
+      refund_auto_approve_max: 50.00    # Auto-approve refunds ≤ $50
+      credit_auto_approve_max: 25.00    # Auto-approve credits ≤ $25
+
+
+  # ─── Product B: E-Commerce Store ───
+  gearup_outdoors:
+    name: "GearUp Outdoors"
+    description: "Online retailer for outdoor and sports equipment — tents, bikes, backpacks, climbing gear."
+    corpus_path: "corpus/product_b"
+
+    routing_keywords:
+      - "gearup"
+      - "gear up"
+      - "order"
+      - "shipping"
+      - "delivery"
+      - "tent"
+      - "backpack"
+      - "bike"
+      - "climbing"
+      - "return"
+      - "tracking"
+
+    available_tools:
+      - verify_identity
+      - check_order_status
+      - initiate_return
+      - issue_refund
+      - apply_credit
+      - escalate_to_human
+
+    tool_policies:
+      verify_identity: []
+      check_order_status: ["verify_identity"]
+      initiate_return: ["verify_identity", "check_order_status"]
+      issue_refund: ["verify_identity", "check_order_status"]
+      apply_credit: ["verify_identity"]
+      escalate_to_human: []
+
+    approval_rules:
+      refund_auto_approve_max: 75.00
+      credit_auto_approve_max: 30.00
+
+
+  # ─── Product C: Streaming Subscription ───
+  streamline_plus:
+    name: "StreamLine Plus"
+    description: "Video streaming subscription service with Basic, Standard, and Premium tiers."
+    corpus_path: "corpus/product_c"
+
+    routing_keywords:
+      - "streamline"
+      - "stream line"
+      - "streaming"
+      - "video"
+      - "buffering"
+      - "subscription"
+      - "watch"
+      - "download"
+      - "4k"
+      - "playback"
+
+    available_tools:
+      - verify_identity
+      - check_subscription
+      - change_plan
+      - issue_refund
+      - apply_credit
+      - escalate_to_human
+
+    tool_policies:
+      verify_identity: []
+      check_subscription: ["verify_identity"]
+      change_plan: ["verify_identity", "check_subscription"]
+      issue_refund: ["verify_identity", "check_subscription"]
+      apply_credit: ["verify_identity"]
+      escalate_to_human: []
+
+    approval_rules:
+      refund_auto_approve_max: 19.99
+      credit_auto_approve_max: 10.00

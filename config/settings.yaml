@@ -1,0 +1,39 @@
+# ──────────────────────────────────────────────
+# Global Settings for Support Triage Agent
+# ──────────────────────────────────────────────
+
+llm:
+  # Model name in LiteLLM format (overridden by LLM_MODEL env var)
+  model: "gpt-4o"
+  temperature: 0.2
+  max_tokens: 2048
+  # Maximum ReAct loop iterations before forcing a response
+  max_reasoning_steps: 10
+
+rag:
+  # ChromaDB persistent storage path (relative to project root)
+  chroma_db_path: "./data/chroma_db"
+  # Chunking parameters
+  chunk_size: 500        # tokens per chunk
+  chunk_overlap: 50      # token overlap between chunks
+  # Retrieval parameters
+  top_k: 5               # number of chunks to retrieve
+
+safety:
+  # Prompt injection risk score threshold (0.0 - 1.0)
+  # Messages scoring above this are flagged
+  injection_threshold: 0.7
+  # Enable canary token injection into system prompts
+  canary_enabled: true
+  # Maximum allowed characters in a single user message
+  max_message_length: 5000
+
+storage:
+  # SQLite database path (relative to project root)
+  db_path: "./data/triage.db"
+
+ui:
+  # Show the agent's internal reasoning in the terminal
+  show_reasoning: true
+  # Auto-approve low-risk tool calls (below this dollar threshold)
+  auto_approve_threshold: 50.00

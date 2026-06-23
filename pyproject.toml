@@ -1,0 +1,46 @@
+[project]
+name = "support-triage-agent"
+version = "0.1.0"
+description = "Terminal-based AI support triage agent with RAG, tool execution, and adversarial defense"
+requires-python = ">=3.11"
+dependencies = [
+    # LLM integration (provider-agnostic)
+    "litellm>=1.40.0",
+
+    # Vector store for RAG (includes built-in embeddings via onnxruntime)
+    "chromadb>=0.5.0",
+
+    # Data validation
+    "pydantic>=2.7.0",
+
+    # Terminal UI
+    "rich>=13.7.0",
+    "textual>=0.60.0",
+
+    # Async SQLite
+    "aiosqlite>=0.20.0",
+
+    # Config
+    "pyyaml>=6.0",
+
+    # Environment variables
+    "python-dotenv>=1.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.23.0",
+    "ruff>=0.4.0",
+]
+
+[project.scripts]
+triage = "src.main:main"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
